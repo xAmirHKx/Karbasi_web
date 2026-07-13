@@ -9,10 +9,9 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        return view(
-            'categories.index',
-            ['categories' => Category::all()]
-        );
+        $categories = Category::latest()->get();
+
+        return view('categories.index', compact('categories'));
     }
 
     public function create()
@@ -22,34 +21,47 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'name' => 'required|max:255',
+            'slug' => 'required|unique:categories',
+            'description' => 'nullable'
+        ]);
+
         Category::create($request->all());
 
-        return redirect()
-            ->route('categories.index');
+        return redirect()->route('categories.index')
+            ->with('success', 'دسته بندی با موفقیت ثبت شد.');
+    }
+
+    public function show(Category $category)
+    {
+        return view('categories.show', compact('category'));
     }
 
     public function edit(Category $category)
     {
-        return view(
-            'categories.edit',
-            compact('category')
-        );
+        return view('categories.edit', compact('category'));
     }
 
-    public function update(
-        Request $request,
-        Category $category
-    ) {
+    public function update(Request $request, Category $category)
+    {
+        $request->validate([
+            'name' => 'required|max:255',
+            'slug' => 'required|unique:categories,slug,' . $category->id,
+            'description' => 'nullable'
+        ]);
+
         $category->update($request->all());
 
-        return redirect()
-            ->route('categories.index');
+        return redirect()->route('categories.index')
+            ->with('success', 'دسته بندی ویرایش شد.');
     }
 
     public function destroy(Category $category)
     {
         $category->delete();
 
-        return back();
+        return redirect()->route('categories.index')
+            ->with('success', 'دسته بندی حذف شد.');
     }
 }

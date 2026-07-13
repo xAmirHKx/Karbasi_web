@@ -25,7 +25,7 @@ return new class extends Migration
             $table->text('comment');
 
             $table->boolean('is_approved')
-                ->default(false);
+                ->default(true);
             $table->timestamps();
         });
     }

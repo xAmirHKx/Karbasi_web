@@ -1,0 +1,47 @@
+body{
+    background:#f4f6f9;
+}
+
+.container{
+    margin-top:25px;
+}
+
+.card{
+    border:none;
+    border-radius:14px;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+    transition:.2s;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+}
+
+.card-header{
+    background:#0d6efd;
+    color:#fff;
+    font-weight:bold;
+}
+
+.btn{
+    border-radius:10px;
+}
+
+.form-control,
+.form-select{
+    border-radius:10px;
+}
+
+.table{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.alert{
+    border-radius:10px;
+}
+
+.badge{
+    font-size:14px;
+}

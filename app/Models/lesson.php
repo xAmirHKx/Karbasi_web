@@ -9,14 +9,11 @@ class Lesson extends Model
     protected $fillable = [
         'course_id',
         'title',
-        'video_path',
+        'video',
         'duration',
-        'sort_order',
-        'is_free'
-    ];
-
-    protected $casts = [
-        'is_free' => 'boolean',
+        'description',
+        'is_free',
+        'order',
     ];
 
     public function course()

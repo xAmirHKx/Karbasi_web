@@ -6,12 +6,10 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('lessons', function (Blueprint $table) {
+
             $table->id();
 
             $table->foreignId('course_id')
@@ -20,20 +18,21 @@ return new class extends Migration
 
             $table->string('title');
 
-            $table->string('video_path');
+            $table->string('video');
 
-            $table->integer('duration')->default(0);
+            $table->integer('duration');
 
-            $table->integer('sort_order')->default(1);
+            $table->text('description')->nullable();
 
             $table->boolean('is_free')->default(false);
+
+            $table->integer('order')->default(1);
+
             $table->timestamps();
+
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('lessons');

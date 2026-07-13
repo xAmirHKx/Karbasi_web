@@ -10,7 +10,9 @@ class CourseController extends Controller
 {
     public function index()
     {
-        $courses = Course::with('category')->paginate(10);
+        $courses = Course::with(['category','lessons','comments'])
+            ->latest()
+            ->get();
 
         return view('courses.index', compact('courses'));
     }
@@ -24,17 +26,33 @@ class CourseController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
             'category_id' => 'required',
             'title' => 'required',
             'slug' => 'required|unique:courses',
+            'short_description' => 'nullable',
             'description' => 'required',
-            'price' => 'required',
+            'price' => 'required|numeric',
+            'discount_price' => 'nullable|numeric',
             'instructor' => 'required',
-            'level' => 'required'
+            'duration' => 'required|numeric',
+            'level' => 'required',
         ]);
 
-        Course::create($data);
+        Course::create([
+            'category_id' => $request->category_id,
+            'title' => $request->title,
+            'slug' => $request->slug,
+            'short_description' => $request->short_description,
+            'description' => $request->description,
+            'thumbnail' => null,
+            'price' => $request->price,
+            'discount_price' => $request->discount_price,
+            'instructor' => $request->instructor,
+            'duration' => $request->duration,
+            'level' => $request->level,
+            'is_published' => $request->has('is_published'),
+        ]);
 
         return redirect()->route('courses.index');
     }
@@ -48,15 +66,35 @@ class CourseController extends Controller
     {
         $categories = Category::all();
 
-        return view('courses.edit', compact(
-            'course',
-            'categories'
-        ));
+        return view('courses.edit', compact('course', 'categories'));
     }
 
     public function update(Request $request, Course $course)
     {
-        $course->update($request->all());
+        $request->validate([
+            'category_id' => 'required',
+            'title' => 'required',
+            'slug' => 'required|unique:courses,slug,' . $course->id,
+            'description' => 'required',
+            'price' => 'required|numeric',
+            'instructor' => 'required',
+            'duration' => 'required',
+            'level' => 'required',
+        ]);
+
+        $course->update([
+            'category_id' => $request->category_id,
+            'title' => $request->title,
+            'slug' => $request->slug,
+            'short_description' => $request->short_description,
+            'description' => $request->description,
+            'price' => $request->price,
+            'discount_price' => $request->discount_price,
+            'instructor' => $request->instructor,
+            'duration' => $request->duration,
+            'level' => $request->level,
+            'is_published' => $request->has('is_published'),
+        ]);
 
         return redirect()->route('courses.index');
     }
@@ -65,6 +103,6 @@ class CourseController extends Controller
     {
         $course->delete();
 
-        return back();
+        return redirect()->route('courses.index');
     }
 }

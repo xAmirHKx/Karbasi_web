@@ -3,16 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $courses = Course::where('is_published', true)
-            ->latest()
-            ->take(8)
-            ->get();
+        $query = Course::query();
 
-        return view('home', compact('courses'));
+        if ($request->filled('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('category')) {
+            $query->where('category_id', $request->category);
+        }
+
+        $courses = $query->latest()->paginate(6);
+
+        $categories = \App\Models\Category::all();
+
+        return view('home', compact('courses', 'categories'));
     }
 }
