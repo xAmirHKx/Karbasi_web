@@ -1,8 +1,10 @@
-<x-app-layout>
+@extends('layouts.app')
 
-<div class="container py-4">
+@section('content')
 
-    @if(session('success'))
+    <div class="container py-4">
+
+        @if(session('success'))
 
         <div class="alert alert-success">
 
@@ -10,139 +12,138 @@
 
         </div>
 
-    @endif
+        @endif
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <h2 class="fw-bold">
+            <h2 class="fw-bold">
 
-            مدیریت دسته‌بندی‌ها
+                مدیریت دسته‌بندی‌ها
 
-        </h2>
+            </h2>
 
-        <a href="{{ route('categories.create') }}"
-           class="btn btn-success">
+            <a href="{{ route('categories.create') }}" class="btn btn-success">
 
-            افزودن دسته‌بندی
+                افزودن دسته‌بندی
 
-        </a>
+            </a>
 
-    </div>
+        </div>
 
-    <div class="card shadow-sm border-0">
+        <div class="card shadow-sm border-0">
 
-        <div class="table-responsive">
+            <div class="table-responsive">
 
-            <table class="table table-hover align-middle mb-0">
+                <table class="table table-hover align-middle mb-0">
 
-                <thead class="table-primary">
+                    <thead class="table-primary">
 
-                    <tr>
+                        <tr>
 
-                        <th>#</th>
+                            <th>#</th>
 
-                        <th>نام دسته‌بندی</th>
+                            <th>نام دسته‌بندی</th>
 
-                        <th>تعداد دوره‌ها</th>
+                            <th>تعداد دوره‌ها</th>
 
-                        <th width="220">عملیات</th>
+                            <th width="220">عملیات</th>
 
-                    </tr>
+                        </tr>
 
-                </thead>
+                    </thead>
 
-                <tbody>
+                    <tbody>
 
-                @forelse($categories as $category)
+                        @forelse($categories as $category)
 
-                    <tr>
+                        <tr>
 
-                        <td>
+                            <td>
 
-                            {{ $category->id }}
+                                {{ $category->id }}
 
-                        </td>
+                            </td>
 
-                        <td>
+                            <td>
 
-                            <strong>
+                                <strong>
 
-                                {{ $category->name }}
+                                    {{ $category->name }}
 
-                            </strong>
+                                </strong>
 
-                        </td>
+                            </td>
 
-                        <td>
+                            <td>
 
-                            <span class="badge bg-primary">
+                                <span class="badge bg-primary">
 
-                                {{ $category->courses->count() }}
+                                    {{ $category->courses_count }}
 
-                            </span>
+                                </span>
 
-                        </td>
+                            </td>
 
-                        <td>
+                            <td>
 
-                            <a href="{{ route('categories.show',$category) }}"
-                               class="btn btn-outline-primary btn-sm">
+                                <a href="{{ route('categories.show',$category) }}"
+                                    class="btn btn-outline-primary btn-sm">
 
-                                مشاهده
+                                    مشاهده
 
-                            </a>
+                                </a>
 
-                            <a href="{{ route('categories.edit',$category) }}"
-                               class="btn btn-outline-warning btn-sm">
+                                <a href="{{ route('categories.edit',$category) }}"
+                                    class="btn btn-outline-warning btn-sm">
 
-                                ویرایش
+                                    ویرایش
 
-                            </a>
+                                </a>
 
-                            <form
-                                action="{{ route('categories.destroy',$category) }}"
-                                method="POST"
-                                class="d-inline">
+                                <form action="{{ route('categories.destroy',$category) }}" method="POST"
+                                    class="d-inline">
 
-                                @csrf
-                                @method('DELETE')
+                                    @csrf
+                                    @method('DELETE')
 
-                                <button
-                                    onclick="return confirm('حذف شود؟')"
-                                    class="btn btn-outline-danger btn-sm">
+                                    <button onclick="return confirm('حذف شود؟')" class="btn btn-outline-danger btn-sm">
 
-                                    حذف
+                                        حذف
 
-                                </button>
+                                    </button>
 
-                            </form>
+                                </form>
 
-                        </td>
+                            </td>
 
-                    </tr>
+                        </tr>
 
-                @empty
+                        @empty
 
-                    <tr>
+                        <tr>
 
-                        <td colspan="4" class="text-center py-4">
+                            <td colspan="4" class="text-center py-4">
 
-                            هنوز دسته‌بندی ثبت نشده است.
+                                هنوز دسته‌بندی ثبت نشده است.
 
-                        </td>
+                            </td>
 
-                    </tr>
+                        </tr>
 
-                @endforelse
+                        @endforelse
 
-                </tbody>
+                    </tbody>
 
-            </table>
+                </table>
+
+                <div class="mt-4 d-flex justify-content-center">
+                    {{ $categories->links() }}
+                </div>
+
+            </div>
 
         </div>
 
     </div>
 
-</div>
-
-</x-app-layout>
+@endsection

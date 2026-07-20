@@ -1,25 +1,26 @@
-Amirhossein, [7/3/2026 3:24 AM]
-<x-app-layout>
+@extends('layouts.app')
 
-<div class="container py-4">
+@section('content')
 
-    <div class="row justify-content-center">
+    <div class="container py-4">
 
-        <div class="col-lg-8">
+        <div class="row justify-content-center">
 
-            <div class="card shadow-sm border-0">
+            <div class="col-lg-8">
 
-                <div class="card-header">
+                <div class="card shadow-sm border-0">
 
-                    <h4 class="mb-0">
-                        ویرایش دوره
-                    </h4>
+                    <div class="card-header">
 
-                </div>
+                        <h4 class="mb-0">
+                            ویرایش دوره
+                        </h4>
 
-                <div class="card-body">
+                    </div>
 
-                    @if ($errors->any())
+                    <div class="card-body">
+
+                        @if ($errors->any())
 
                         <div class="alert alert-danger">
 
@@ -27,7 +28,7 @@ Amirhossein, [7/3/2026 3:24 AM]
 
                                 @foreach ($errors->all() as $error)
 
-                                    <li>{{ $error }}</li>
+                                <li>{{ $error }}</li>
 
                                 @endforeach
 
@@ -35,199 +36,174 @@ Amirhossein, [7/3/2026 3:24 AM]
 
                         </div>
 
-                    @endif
+                        @endif
 
-                    <form action="{{ route('courses.update',$course) }}" method="POST">
+                        <form action="{{ route('courses.update',$course) }}" method="POST">
 
-                        @csrf
-                        @method('PUT')
+                            @csrf
+                            @method('PUT')
 
-                        <div class="mb-3">
+                            <div class="mb-3">
 
-                            <label class="form-label">
+                                <label class="form-label">
 
-                                عنوان دوره
+                                    عنوان دوره
 
-                            </label>
+                                </label>
 
-                            <input
-                                type="text"
-                                name="title"
-                                value="{{ old('title',$course->title) }}"
-                                class="form-control">
+                                <input type="text" name="title" value="{{ old('title',$course->title) }}"
+                                    class="form-control">
 
-                        </div>
+                            </div>
 
-                        <div class="mb-3">
+                            <div class="mb-3">
 
-                            <label class="form-label">
+                                <label class="form-label">
 
-                                دسته بندی
+                                    دسته بندی
 
-                            </label>
+                                </label>
 
-                            <select
-                                name="category_id"
-                                class="form-select">
+                                <select name="category_id" class="form-select">
 
-                                @foreach($categories as $category)
+                                    @foreach($categories as $category)
 
-                                    <option
-                                        value="{{ $category->id }}"
+                                    <option value="{{ $category->id }}"
                                         {{ $course->category_id==$category->id ? 'selected' : '' }}>
 
                                         {{ $category->name }}
 
                                     </option>
 
-                                @endforeach
+                                    @endforeach
 
-                            </select>
+                                </select>
 
-                        </div>
+                            </div>
 
-                        <div class="mb-3">
-
-                            <label class="form-label">
-
-                                مدرس
-
-                            </label>
-
-                            <input
-                                type="text"
-                                name="instructor"
-                                value="{{ old('instructor',$course->instructor) }}"
-                                class="form-control">
-
-                        </div>
-
-                        <div class="row">
-
-                            <div class="col-md-6 mb-3">
+                            <div class="mb-3">
 
                                 <label class="form-label">
 
-                                    مدت
+                                    مدرس
 
                                 </label>
 
-                                <input
-                                    type="number"
-                                    name="duration"
-                                    value="{{ old('duration',$course->duration) }}"
+                                <input type="text" name="instructor" value="{{ old('instructor',$course->instructor) }}"
                                     class="form-control">
 
                             </div>
 
-                            <div class="col-md-6 mb-3">
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">
+
+                                        مدت
+
+                                    </label>
+
+                                    <input type="number" name="duration" value="{{ old('duration',$course->duration) }}"
+                                        class="form-control">
+
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">
+
+                                        سطح
+
+                                    </label>
+
+                                    <input type="text" name="level" value="{{ old('level',$course->level) }}"
+                                        class="form-control">
+
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
 
                                 <label class="form-label">
 
-                                    سطح
+                                    قیمت
 
                                 </label>
 
-                                <input
-                                    type="text"
-                                    name="level"
-                                    value="{{ old('level',$course->level) }}"
+                                <input type="number" name="price" value="{{ old('price',$course->price) }}"
                                     class="form-control">
 
                             </div>
 
-                        </div>
+                            <div class="mb-3">
 
-                        <div class="mb-3">
+                                <label class="form-label">
 
-                            <label class="form-label">
+                                    توضیح کوتاه
 
-                                قیمت
+                                </label>
 
-                            </label>
-
-Amirhossein, [7/3/2026 3:24 AM]
-<input
-                                type="number"
-                                name="price"
-                                value="{{ old('price',$course->price) }}"
-                                class="form-control">
-
-                        </div>
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-
-                                توضیح کوتاه
-
-                            </label>
-
-                            <input
-                                type="text"
-                                name="short_description"
-                                value="{{ old('short_description',$course->short_description) }}"
-                                class="form-control">
-
-                        </div>
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-
-                                توضیحات
-
-                            </label>
-
-                            <textarea
-                                name="description"
-                                rows="5"
-                                class="form-control">{{ old('description',$course->description) }}</textarea>
-
-                        </div>
-
-                        <div class="mb-4">
-
-                            <label class="form-label">
-
-                                تصویر
-
-                            </label>
-
-                            <input
-                                type="text"
-                                name="thumbnail"
-                                value="{{ old('thumbnail',$course->thumbnail) }}"
-                                class="form-control">
-
-                        </div>
-
-                        <div class="row">
-
-                            <div class="col-md-6">
-
-                                <button class="btn btn-success w-100">
-
-                                    ذخیره تغییرات
-
-                                </button>
+                                <input type="text" name="short_description"
+                                    value="{{ old('short_description',$course->short_description) }}"
+                                    class="form-control">
 
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="mb-3">
 
-                                <a href="{{ route('courses.index') }}"
-                                   class="btn btn-secondary w-100">
+                                <label class="form-label">
 
-                                    انصراف
+                                    توضیحات
 
-                                </a>
+                                </label>
+
+                                <textarea name="description" rows="5"
+                                    class="form-control">{{ old('description',$course->description) }}</textarea>
 
                             </div>
 
-                        </div>
+                            <div class="mb-4">
 
-                    </form>
+                                <label class="form-label">
+
+                                    تصویر
+
+                                </label>
+
+                                <input type="text" name="thumbnail" value="{{ old('thumbnail',$course->thumbnail) }}"
+                                    class="form-control">
+
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <button class="btn btn-success w-100">
+
+                                        ذخیره تغییرات
+
+                                    </button>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <a href="{{ route('courses.index') }}" class="btn btn-secondary w-100">
+
+                                        انصراف
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
 
                 </div>
 
@@ -237,6 +213,4 @@ Amirhossein, [7/3/2026 3:24 AM]
 
     </div>
 
-</div>
-
-</x-app-layout>
+@endsection

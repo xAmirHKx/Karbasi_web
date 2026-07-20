@@ -5,14 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class CourseController extends Controller
 {
     public function index()
     {
         $courses = Course::with(['category','lessons','comments'])
-            ->latest()
-            ->get();
+            ->orderBy('id','desc')
+            ->paginate(10);
 
         return view('courses.index', compact('courses'));
     }
@@ -27,22 +28,21 @@ class CourseController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'category_id' => 'required',
-            'title' => 'required',
-            'slug' => 'required|unique:courses',
-            'short_description' => 'nullable',
-            'description' => 'required',
-            'price' => 'required|numeric',
-            'discount_price' => 'nullable|numeric',
-            'instructor' => 'required',
-            'duration' => 'required|numeric',
-            'level' => 'required',
-        ]);
+    'category_id' => 'required',
+    'title' => 'required',
+    'short_description' => 'nullable',
+    'description' => 'required',
+    'price' => 'required|numeric',
+    'discount_price' => 'nullable|numeric',
+    'instructor' => 'required',
+    'duration' => 'required|numeric',
+    'level' => 'required',
+]);
 
         Course::create([
             'category_id' => $request->category_id,
             'title' => $request->title,
-            'slug' => $request->slug,
+            'slug' => Str::slug($request->title),
             'short_description' => $request->short_description,
             'description' => $request->description,
             'thumbnail' => null,
@@ -59,6 +59,12 @@ class CourseController extends Controller
 
     public function show(Course $course)
     {
+        $course->load([
+            'category',
+            'lessons',
+            'comments.user'
+        ]);
+
         return view('courses.show', compact('course'));
     }
 
@@ -74,7 +80,6 @@ class CourseController extends Controller
         $request->validate([
             'category_id' => 'required',
             'title' => 'required',
-            'slug' => 'required|unique:courses,slug,' . $course->id,
             'description' => 'required',
             'price' => 'required|numeric',
             'instructor' => 'required',
@@ -85,7 +90,7 @@ class CourseController extends Controller
         $course->update([
             'category_id' => $request->category_id,
             'title' => $request->title,
-            'slug' => $request->slug,
+            'slug' => Str::slug($request->title),
             'short_description' => $request->short_description,
             'description' => $request->description,
             'price' => $request->price,

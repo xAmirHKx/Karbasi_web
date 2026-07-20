@@ -1,4 +1,3 @@
-Amirhossein, [7/13/2026 4:54 PM]
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
 
     <div class="container">
@@ -130,7 +129,6 @@ Amirhossein, [7/13/2026 4:54 PM]
 
                 <li class="nav-item me-2">
 
-                    Amirhossein, [7/13/2026 4:54 PM]
                     <a href="{{ route('login') }}" class="btn btn-light">
 
                         ورود

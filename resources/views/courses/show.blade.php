@@ -50,7 +50,7 @@
 
                             <strong>دسته بندی :</strong>
 
-                            {{ $course->category->name }}
+                            {{ $course->category?->name ?? 'بدون دسته‌بندی' }}
 
                         </div>
 
@@ -266,7 +266,7 @@
 
                 <h6 class="fw-bold">
 
-                    {{ $comment->user->name }}
+                    {{ $comment->user?->name ?? 'کاربر' }}
 
                 </h6>
 

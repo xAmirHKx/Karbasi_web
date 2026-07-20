@@ -4,12 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::latest()->get();
+        $categories = Category::withCount('courses')
+            ->latest()
+            ->paginate(10);
 
         return view('categories.index', compact('categories'));
     }
@@ -22,12 +25,15 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|max:255',
-            'slug' => 'required|unique:categories',
-            'description' => 'nullable'
-        ]);
+    'name' => 'required|max:255',
+    'description' => 'nullable',
+    ]);
 
-        Category::create($request->all());
+    Category::create([
+        'name' => $request->name,
+        'slug' => Str::slug($request->name),
+        'description' => $request->description,
+    ]);
 
         return redirect()->route('categories.index')
             ->with('success', 'دسته بندی با موفقیت ثبت شد.');
@@ -46,12 +52,15 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category)
     {
         $request->validate([
-            'name' => 'required|max:255',
-            'slug' => 'required|unique:categories,slug,' . $category->id,
-            'description' => 'nullable'
-        ]);
+    'name' => 'required|max:255',
+    'description' => 'nullable',
+    ]);
 
-        $category->update($request->all());
+    $category->update([
+        'name' => $request->name,
+        'slug' => Str::slug($request->name),
+        'description' => $request->description,
+    ]);
 
         return redirect()->route('categories.index')
             ->with('success', 'دسته بندی ویرایش شد.');
